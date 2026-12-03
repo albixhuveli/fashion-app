@@ -39,7 +39,7 @@ public class ClothingController : ControllerBase
     }
 
     [HttpPut("{id}")]
-    public ActionResult<ClothingItem> updateClothing(int id, ClothingItem updatedItem)
+    public ActionResult<ClothingItem> UpdateClothing(int id, ClothingItem updatedItem)
     {
         var clothingItem = _context.ClothingItems.Find(id);
         if (clothingItem == null)
