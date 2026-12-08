@@ -1,11 +1,13 @@
 using FashionApp.API.Data;
 using Microsoft.EntityFrameworkCore;
+using FashionApp.API.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 
 builder.Services.AddControllers();
+builder.Services.AddScoped<ClothingService>();
 
 builder.Services.AddDbContext<FashionDbContext>(options =>
     options.UseSqlServer(

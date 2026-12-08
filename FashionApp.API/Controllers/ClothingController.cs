@@ -1,70 +1,67 @@
 using Microsoft.AspNetCore.Mvc;
 using FashionApp.API.Models;
-using FashionApp.API.Data;
+using FashionApp.API.Services;
 
 namespace FashionApp.API.Controllers;
 
-[ApiController]
-[Route("api/[controller]")]
-public class ClothingController : ControllerBase
-{   
-    private readonly FashionDbContext _context;
-    public ClothingController(FashionDbContext context)
-{
-    _context = context;
-}
+    [ApiController]
+    [Route("api/[controller]")]
+    public class ClothingController : ControllerBase
+    {   
+        private readonly ClothingService _clothingService;
+
+        public ClothingController(ClothingService clothingService)
+        {
+            _clothingService = clothingService;
+        }
+
     [HttpGet("{id}")]
     public ActionResult<ClothingItem> GetById(int id)
     {
-        var clothingItem = _context.ClothingItems.Find(id);
+        var clothingItem = _clothingService.GetById(id);
+
         if (clothingItem == null)
         {
             return NotFound();
         }
+
         return Ok(clothingItem);
     }
 
     [HttpGet]
     public ActionResult<List<ClothingItem>> GetAll()
     {
-        return Ok(_context.ClothingItems.ToList());
+        return Ok(_clothingService.GetAll());
     }
 
     [HttpPost]
     public ActionResult<ClothingItem> AddClothing(ClothingItem clothingItem)
     {
-        _context.ClothingItems.Add(clothingItem);
-        _context.SaveChanges();
+        _clothingService.AddClothing(clothingItem);
         return Ok(clothingItem);
     }
 
     [HttpPut("{id}")]
     public ActionResult<ClothingItem> UpdateClothing(int id, ClothingItem updatedItem)
     {
-        var clothingItem = _context.ClothingItems.Find(id);
+        var clothingItem = _clothingService.UpdateClothing(id, updatedItem);
         if (clothingItem == null)
         {
             return NotFound();
         }
-        clothingItem.Name = updatedItem.Name;
-        clothingItem.Category = updatedItem.Category;
-        clothingItem.Color = updatedItem.Color;
-        clothingItem.ImageUrl = updatedItem.ImageUrl;
-
-        _context.SaveChanges();
         return Ok(clothingItem);
     }
 
     [HttpDelete("{id}")]
     public ActionResult DeleteClothing(int id)
     {
-        var clothingItem = _context.ClothingItems.Find(id);
-        if (clothingItem == null)
+        var deleted = _clothingService.DeleteClothing(id);
+
+        if (!deleted)
         {
             return NotFound();
         }
-        _context.ClothingItems.Remove(clothingItem);
-        _context.SaveChanges();
+
         return NoContent();
     }
 }
