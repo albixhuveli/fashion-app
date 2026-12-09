@@ -8,9 +8,9 @@ namespace FashionApp.API.Controllers;
     [Route("api/[controller]")]
     public class ClothingController : ControllerBase
     {   
-        private readonly ClothingService _clothingService;
+        private readonly IClothingService _clothingService;
 
-        public ClothingController(ClothingService clothingService)
+        public ClothingController(IClothingService clothingService)
         {
             _clothingService = clothingService;
         }

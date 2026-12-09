@@ -3,7 +3,7 @@ using FashionApp.API.Models;
 
 namespace FashionApp.API.Services;
 
-public class ClothingService
+public class ClothingService : IClothingService
 {
     private readonly FashionDbContext _context;
 
