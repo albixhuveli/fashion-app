@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using FashionApp.API.Models;
 using FashionApp.API.Services;
+using FashionApp.API.DTOs;
 
 namespace FashionApp.API.Controllers;
 
@@ -35,9 +36,18 @@ namespace FashionApp.API.Controllers;
     }
 
     [HttpPost]
-    public ActionResult<ClothingItem> AddClothing(ClothingItem clothingItem)
+    public ActionResult<ClothingItem> AddClothing(CreateClothingDto dto)
     {
+        var clothingItem = new ClothingItem
+        {
+            Name = dto.Name,
+            Category = dto.Category,
+            Color = dto.Color,
+            ImageUrl = dto.ImageUrl
+        };
+
         _clothingService.AddClothing(clothingItem);
+
         return Ok(clothingItem);
     }
 
