@@ -17,7 +17,7 @@ namespace FashionApp.API.Controllers;
         }
 
     [HttpGet("{id}")]
-    public ActionResult<ClothingItem> GetById(int id)
+    public ActionResult<ClothingItemDto> GetById(int id)
     {
         var clothingItem = _clothingService.GetById(id);
 
@@ -26,17 +26,37 @@ namespace FashionApp.API.Controllers;
             return NotFound();
         }
 
-        return Ok(clothingItem);
+        var dto = new ClothingItemDto
+        {
+            Id = clothingItem.Id,
+            Name = clothingItem.Name,
+            Category = clothingItem.Category,
+            Color = clothingItem.Color,
+            ImageUrl = clothingItem.ImageUrl
+        };
+
+        return Ok(dto);
     }
 
     [HttpGet]
-    public ActionResult<List<ClothingItem>> GetAll()
+    public ActionResult<List<ClothingItemDto>> GetAll()
     {
-        return Ok(_clothingService.GetAll());
+        var clothingItems = _clothingService.GetAll();
+
+        var dtos = clothingItems.Select(item => new ClothingItemDto
+        {
+            Id = item.Id,
+            Name = item.Name,
+            Category = item.Category,
+            Color = item.Color,
+            ImageUrl = item.ImageUrl
+        }).ToList();
+
+        return Ok(dtos);
     }
 
     [HttpPost]
-    public ActionResult<ClothingItem> AddClothing(CreateClothingDto dto)
+    public ActionResult<ClothingItemDto> AddClothing(CreateClothingDto dto)
     {
         var clothingItem = new ClothingItem
         {
@@ -46,20 +66,53 @@ namespace FashionApp.API.Controllers;
             ImageUrl = dto.ImageUrl
         };
 
-        _clothingService.AddClothing(clothingItem);
+        var createdItem = _clothingService.AddClothing(clothingItem);
 
-        return Ok(clothingItem);
+        var responseDto = new ClothingItemDto
+        {
+            Id = createdItem.Id,
+            Name = createdItem.Name,
+            Category = createdItem.Category,
+            Color = createdItem.Color,
+            ImageUrl = createdItem.ImageUrl
+        };
+
+        return CreatedAtAction(
+            nameof(GetById),
+            new { id = responseDto.Id },
+            responseDto
+        );
     }
 
     [HttpPut("{id}")]
-    public ActionResult<ClothingItem> UpdateClothing(int id, ClothingItem updatedItem)
+    public ActionResult<ClothingItemDto> UpdateClothing(
+        int id, UpdateClothingDto updatedDto)
     {
+        var updatedItem = new ClothingItem
+        {
+            Name = updatedDto.Name,
+            Category = updatedDto.Category,
+            Color = updatedDto.Color,
+            ImageUrl = updatedDto.ImageUrl
+        };
+
         var clothingItem = _clothingService.UpdateClothing(id, updatedItem);
+
         if (clothingItem == null)
         {
             return NotFound();
         }
-        return Ok(clothingItem);
+
+        var dto = new ClothingItemDto
+        {
+            Id = clothingItem.Id,
+            Name = clothingItem.Name,
+            Category = clothingItem.Category,
+            Color = clothingItem.Color,
+            ImageUrl = clothingItem.ImageUrl
+        };
+
+        return Ok(dto);
     }
 
     [HttpDelete("{id}")]
