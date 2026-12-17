@@ -8,5 +8,6 @@ public interface IClothingService
     List<ClothingItem> GetAll();
     ClothingItem AddClothing(ClothingItem clothingItem);
     ClothingItem? UpdateClothing(int id, ClothingItem updatedItem);
+    List<ClothingItem> GetByCategory(string category);
     bool DeleteClothing(int id);
 }

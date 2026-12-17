@@ -38,6 +38,23 @@ namespace FashionApp.API.Controllers;
         return Ok(dto);
     }
 
+    [HttpGet("category/{category}")]
+    public ActionResult<List<ClothingItemDto>> GetByCategory(string category)
+    {
+        var clothingItems = _clothingService.GetByCategory(category);
+
+        var dtos = clothingItems.Select(item => new ClothingItemDto
+        {
+            Id = item.Id,
+            Name = item.Name,
+            Category = item.Category,
+            Color = item.Color,
+            ImageUrl = item.ImageUrl
+        }).ToList();
+
+        return Ok(dtos);
+    }
+
     [HttpGet]
     public ActionResult<List<ClothingItemDto>> GetAll()
     {

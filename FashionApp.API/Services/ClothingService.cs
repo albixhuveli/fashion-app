@@ -22,6 +22,12 @@ public class ClothingService : IClothingService
         return _context.ClothingItems.ToList();
     }
 
+    public List<ClothingItem> GetByCategory(string category)
+    {
+        return _context.ClothingItems
+            .Where(item => item.Category == category)
+            .ToList();    
+    }
     public ClothingItem AddClothing(ClothingItem clothingItem)
     {
         _context.ClothingItems.Add(clothingItem);
